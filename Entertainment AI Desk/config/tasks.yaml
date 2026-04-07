@@ -1,0 +1,51 @@
+search_task:
+  description: >
+    Search the web for the latest news about: {topic}
+    Return minimum 5 news items. For each include:
+    - Headline, Source name, Source URL, Date, 2-3 sentence summary
+  expected_output: A numbered list of 5+ raw news items with headline, source, URL, date, and summary.
+  agent: searcher
+
+analysis_task:
+  description: >
+    Receive raw news items. Remove items older than 30 days or off-topic.
+    Remove duplicates. Confirm each key fact is supported by its source URL.
+    Return a clean structured list with citations preserved.
+  expected_output: A clean numbered list of 3-5 verified news items with headline, source URL, date, and summary.
+  agent: analyst
+  context: [search_task]
+
+writing_task:
+  description: >
+    Use verified facts to write a Markdown newsletter using this EXACT template:
+
+    ---
+    # 🎬 Bollywood Buzz — [Today's Date]
+    ## 📰 Top Story
+    [Most important item — 2 paragraphs]
+    ## 🎭 Casting Buzz
+    [Casting/actor news — bullet points with source links]
+    ## 💰 Box Office Tracker
+    [Box office items — bullet points with numbers if available]
+    ## 👀 One to Watch
+    [Upcoming film worth tracking — 1 paragraph]
+    ## 🔗 Sources
+    [Numbered list of all source URLs]
+    ---
+    Do NOT invent any facts.
+  expected_output: A complete publication-ready Markdown newsletter following the template.
+  agent: writer
+  context: [analysis_task]
+
+review_task:
+  description: >
+    Review the newsletter draft. Check:
+    1. All 5 sections present
+    2. Every claim traceable to verified facts — remove anything unsupported
+    3. Valid Markdown formatting
+    4. Friendly and professional tone
+    5. Today's date in the title
+    Output the final clean newsletter ONLY — no commentary.
+  expected_output: The final corrected publication-ready Markdown newsletter. Nothing else.
+  agent: reviewer
+  context: [analysis_task, writing_task]
