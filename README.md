@@ -66,8 +66,7 @@ Markdown
 [Upcoming film worth tracking — 1 paragraph]
 
 ## 🔗 Sources
-1. https://open.spotify.com/track/0Jlcvv8IykzHaSmj49uNW8
-2. https://open.spotify.com/track/3jVtllWS5CFFWLQng8sKsr
+
 ---
 ⚙️ Pipeline Configuration
 Global Variables
